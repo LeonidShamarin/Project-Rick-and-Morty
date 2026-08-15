@@ -2,21 +2,20 @@ import React from "react";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-gray-800 py-4 mt-5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <p className="text-gray-300">Created by: Leonid Shamarin</p>
-        <div className="text-gray-300">
-          <p>Tech Stack: React.js, TypeScript, Axios, GraphQL, Tailwind CSS</p>
-          <p>
-            API:
-            <a
-              href="https://rickandmortyapi.com/documentation/"
-              className="ml-2 text-blue-400 hover:text-blue-500"
-            >
-              Rick and Morty API
-            </a>
-          </p>
-        </div>
+    <footer className="mt-12 border-t border-white/10 bg-space-950">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>Built by Leonid Shamarin — React, TypeScript, Tailwind, GraphQL</p>
+        <p>
+          Data from{" "}
+          <a
+            href="https://rickandmortyapi.com/documentation/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-portal-400 underline-offset-2 hover:underline"
+          >
+            The Rick and Morty API
+          </a>
+        </p>
       </div>
     </footer>
   );

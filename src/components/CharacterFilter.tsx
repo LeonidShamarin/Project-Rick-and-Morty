@@ -1,86 +1,96 @@
 import React, { ChangeEvent } from "react";
 
 interface CharacterFilterProps {
-  searchQuery: string;
+  searchTerm: string;
   statusFilter: string;
   genderFilter: string;
-  onSearch: (query: string) => void;
-  onStatusFilter: (status: string) => void;
-  onGenderFilter: (gender: string) => void;
+  onSearchChange: (value: string) => void;
+  onStatusChange: (value: string) => void;
+  onGenderChange: (value: string) => void;
+  onReset: () => void;
 }
 
+const selectClass =
+  "w-full rounded-lg border border-white/10 bg-space-800 px-3 py-2 text-sm text-white outline-none transition focus:border-portal-400";
+
 const CharacterFilter: React.FC<CharacterFilterProps> = ({
-  searchQuery,
+  searchTerm,
   statusFilter,
   genderFilter,
-  onSearch,
-  onStatusFilter,
-  onGenderFilter,
+  onSearchChange,
+  onStatusChange,
+  onGenderChange,
+  onReset,
 }) => {
-  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
-    onSearch(e.target.value);
-  };
-
-  const handleStatusChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    onStatusFilter(e.target.value);
-  };
-
-  const handleGenderChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    onGenderFilter(e.target.value);
-  };
+  const hasFilters =
+    searchTerm !== "" || statusFilter !== "" || genderFilter !== "";
 
   return (
-    <div className="mb-4 p-10">
-      <div className="mb-2">
+    <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]">
+      <div>
+        <label htmlFor="character-search" className="sr-only">
+          Search by name
+        </label>
         <input
-          type="text"
-          placeholder="Search by name"
-          value={searchQuery}
-          className="border border-gray-300 rounded-md px-3 py-2 w-96"
-          onChange={handleSearchChange}
+          id="character-search"
+          type="search"
+          placeholder="Search by name…"
+          value={searchTerm}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            onSearchChange(e.target.value)
+          }
+          className="w-full rounded-lg border border-white/10 bg-space-800 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition focus:border-portal-400"
         />
       </div>
-      <div className="flex space-x-4">
-        <div>
-          <label
-            htmlFor="status-filter"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Status
-          </label>
-          <select
-            id="status-filter"
-            value={statusFilter}
-            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-            onChange={handleStatusChange}
-          >
-            <option value="">All</option>
-            <option value="alive">Alive</option>
-            <option value="dead">Dead</option>
-            <option value="unknown">Unknown</option>
-          </select>
-        </div>
-        <div>
-          <label
-            htmlFor="gender-filter"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Gender
-          </label>
-          <select
-            id="gender-filter"
-            value={genderFilter}
-            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-            onChange={handleGenderChange}
-          >
-            <option value="">All</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="genderless">Genderless</option>
-            <option value="unknown">Unknown</option>
-          </select>
-        </div>
+
+      <div>
+        <label htmlFor="status-filter" className="sr-only">
+          Status
+        </label>
+        <select
+          id="status-filter"
+          value={statusFilter}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+            onStatusChange(e.target.value)
+          }
+          className={selectClass}
+        >
+          <option value="">Any status</option>
+          <option value="alive">Alive</option>
+          <option value="dead">Dead</option>
+          <option value="unknown">Unknown</option>
+        </select>
       </div>
+
+      <div>
+        <label htmlFor="gender-filter" className="sr-only">
+          Gender
+        </label>
+        <select
+          id="gender-filter"
+          value={genderFilter}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+            onGenderChange(e.target.value)
+          }
+          className={selectClass}
+        >
+          <option value="">Any gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="genderless">Genderless</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+
+      {hasFilters && (
+        <button
+          type="button"
+          onClick={onReset}
+          className="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:border-portal-400/60 hover:text-white"
+        >
+          Reset
+        </button>
+      )}
     </div>
   );
 };

@@ -6,104 +6,90 @@ interface PaginationProps {
   onPageChange: (page: number) => void;
 }
 
+const ELLIPSIS = "…";
+
+/**
+ * First page, last page, and a window around the current one. The previous
+ * version always listed pages 1-5 plus the last two, so the middle of a long
+ * list could only be reached by clicking Next over and over.
+ */
+function buildPages(currentPage: number, totalPages: number): (number | string)[] {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  const pages: (number | string)[] = [1];
+  const start = Math.max(2, currentPage - 1);
+  const end = Math.min(totalPages - 1, currentPage + 1);
+
+  if (start > 2) pages.push(`${ELLIPSIS}-left`);
+  for (let page = start; page <= end; page++) pages.push(page);
+  if (end < totalPages - 1) pages.push(`${ELLIPSIS}-right`);
+
+  pages.push(totalPages);
+  return pages;
+}
+
+const arrowClass =
+  "inline-flex items-center rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:border-portal-400/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/10 disabled:hover:text-slate-300";
+
 const Pagination: React.FC<PaginationProps> = ({
   currentPage,
   totalPages,
   onPageChange,
 }) => {
-  const handlePageClick = (page: number) => {
-    onPageChange(page);
-  };
+  const pages = useMemo(
+    () => buildPages(currentPage, totalPages),
+    [currentPage, totalPages]
+  );
 
-  const pageNumbers = useMemo(() => {
-    const pages = [];
-
-    for (let i = 1; i <= 5 && i <= totalPages; i++) {
-      pages.push(i);
-    }
-
-    if (totalPages > 8) {
-      pages.push(-1);
-    }
-
-    for (let i = totalPages - 2; i <= totalPages; i++) {
-      if (i > 5 && i !== totalPages - 2) {
-        pages.push(i);
-      }
-    }
-
-    return pages;
-  }, [totalPages]);
-
-  const renderPageNumber = (page: number) => {
-    if (page === -1) {
-      return <span className="px-3 py-2">...</span>;
-    }
-
-    return (
-      <button
-        key={page}
-        onClick={() => handlePageClick(page)}
-        className={`${
-          currentPage === page
-            ? "z-10 bg-indigo-50 border-indigo-500 text-indigo-600"
-            : "bg-white border-gray-300 text-gray-500 hover:bg-gray-50"
-        } relative inline-flex items-center px-4 py-2 border text-sm font-medium`}
-      >
-        {page}
-      </button>
-    );
-  };
+  if (totalPages <= 1) return null;
 
   return (
-    <div className="flex justify-center mt-8">
-      <nav
-        className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
-        aria-label="Pagination"
+    <nav
+      className="mt-10 flex flex-wrap items-center justify-center gap-2"
+      aria-label="Pagination"
+    >
+      <button
+        type="button"
+        onClick={() => onPageChange(currentPage - 1)}
+        disabled={currentPage === 1}
+        className={arrowClass}
       >
-        <button
-          onClick={() => handlePageClick(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
-        >
-          <span className="sr-only">Previous</span>
-          <svg
-            className="h-5 w-5"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
+        Previous
+      </button>
+
+      {pages.map((page) =>
+        typeof page === "string" ? (
+          <span key={page} className="px-2 text-slate-500">
+            {ELLIPSIS}
+          </span>
+        ) : (
+          <button
+            key={page}
+            type="button"
+            onClick={() => onPageChange(page)}
+            aria-current={page === currentPage ? "page" : undefined}
+            className={`min-w-[2.5rem] rounded-lg border px-3 py-2 text-sm font-medium transition ${
+              page === currentPage
+                ? "border-portal-400 bg-portal-400/15 text-portal-400"
+                : "border-white/10 text-slate-300 hover:border-portal-400/60 hover:text-white"
+            }`}
           >
-            <path
-              fillRule="evenodd"
-              d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </button>
-        {pageNumbers.map(renderPageNumber)}
-        <button
-          onClick={() => handlePageClick(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
-        >
-          <span className="sr-only">Next</span>
-          <svg
-            className="h-5 w-5"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              fillRule="evenodd"
-              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </button>
-      </nav>
-    </div>
+            {page}
+          </button>
+        )
+      )}
+
+      <button
+        type="button"
+        onClick={() => onPageChange(currentPage + 1)}
+        disabled={currentPage === totalPages}
+        className={arrowClass}
+      >
+        Next
+      </button>
+    </nav>
   );
 };
 
