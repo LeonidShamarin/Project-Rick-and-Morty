@@ -2,7 +2,7 @@
 module.exports = {
   // Tailwind v3 reads `content`. The old `purge` key is a v2 name that only
   // still worked through a compatibility shim.
-  content: ["./src/**/*.{js,jsx,ts,tsx}", "./public/index.html"],
+  content: ["./src/**/*.{js,jsx,ts,tsx}", "./index.html"],
   theme: {
     extend: {
       colors: {

@@ -52,7 +52,7 @@ instead of six.
 | Tailwind CSS 3 | styling; theme colours live in `tailwind.config.js` |
 | axios | REST calls for episodes and characters |
 | Apollo Client + GraphQL | locations query with residents |
-| Create React App | build tooling |
+| Vite 8 | build tooling |
 
 ```
 src/
@@ -67,7 +67,7 @@ src/
 
 ## Running it
 
-Requires **Node 22** (the version the deployment builds with).
+Requires **Node 24** (the version the deployment builds with).
 
 ```bash
 npm install
@@ -78,8 +78,8 @@ npm run build    # production bundle in build/
 No API key and no environment variables — the Rick and Morty API is public and
 unauthenticated.
 
-Deployed on Vercel with the Create React App preset. The Node version is pinned
-in `package.json` (`engines.node: 22.x`) rather than in the Vercel dashboard, so
+Deployed on Vercel with the Vite preset (`vercel.json`). The Node version is pinned
+in `package.json` (`engines.node: 24.x`) rather than in the Vercel dashboard, so
 it travels with the repository.
 
 ---
@@ -92,9 +92,7 @@ it travels with the repository.
   caches the GraphQL queries, axios calls do not.
 - **Filters are not in the URL** — a filtered list cannot be shared or restored
   by refreshing.
-- **Create React App is no longer maintained upstream.** The build works and is
-  pinned to Node 22; Vite is the obvious next step.
-- **No tests.** The testing-library packages are installed but nothing uses them.
+- **No tests.**
 
 Show data and images belong to their rights holders; this is a personal project
 built against a public API.
