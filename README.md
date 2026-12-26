@@ -4,7 +4,7 @@ A three-section browser for the Rick and Morty universe: **51 episodes, 826
 characters and 126 locations**, all served by the public
 [Rick and Morty API](https://rickandmortyapi.com/documentation/).
 
-**Live:** https://project-rick-and-morty-one.vercel.app/
+**Live:** https://shamarin-rick-and-morty-project.vercel.app
 
 Built with React 18 and TypeScript. Episodes and characters come over REST
 (axios), locations over GraphQL (Apollo Client) — the same data set through two
